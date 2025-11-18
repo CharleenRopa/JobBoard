@@ -1,0 +1,62 @@
+{% extends "users/base.html" %}
+{% block title %}SignUp{% endblock %}
+
+{% block content %}
+<h1>Create an account</h1>
+
+{# ============ OTP SENT MESSAGE ============ #}
+{% if otp_sent %}
+<div class="alert alert-success text-center" style="font-size:1.1rem;">
+    OTP sent successfully. Your OTP is <strong>0123</strong>.
+</div>
+
+<!-- Fake OTP form -->
+<div class="otp-box" style="
+    background: #ffffff;
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    border-radius: 10px;
+    max-width: 350px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    text-align: center;
+">
+    <label style="display:block; margin-bottom:0.5rem; font-weight:600;">
+        Enter OTP:
+    </label>
+    <input type="text" class="form-control" placeholder="Enter 0123" style="margin-bottom:1rem;">
+    <button class="btn btn-primary w-100" disabled>
+        Verify OTP
+    </button>
+    <small class="text-muted d-block mt-2">
+        *(Functionality not implemented)*
+    </small>
+</div>
+{% endif %}
+
+{# ============ SIGNUP FORM ============ #}
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  {{ form.username.errors }}
+  <p>{{ form.username.label }}: {{ form.username }}</p>
+
+  {{ form.password1.errors }}
+  <p>{{ form.password1.label }}: {{ form.password1 }}</p>
+
+  {{ form.password2.errors }}
+  <p>{{ form.password2.label }}: {{ form.password2 }}</p>
+
+  {# Show password rules only after errors #}
+  {% if form.password1.errors or form.password2.errors %}
+      <ul style="margin-top:1rem;">
+          <li>Your password can’t be too similar to your other personal information.</li>
+          <li>Your password must contain at least 8 characters.</li>
+          <li>Your password can’t be a commonly used password.</li>
+          <li>Your password can’t be entirely numeric.</li>
+      </ul>
+  {% endif %}
+
+  <button type="submit" class="btn">Register</button>
+</form>
+
+{% endblock %}

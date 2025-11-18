@@ -1,0 +1,41 @@
+{% extends "users/base.html" %}
+
+{% block content %}
+<div class="posts-container">
+    <h1>Job Listings</h1>
+    
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post-card">
+                <h2>{{ post.title }}</h2>
+                <p class="company">{{ post.company }}</p>
+                <p class="location">{{ post.location }}</p>
+                <p class="description">{{ post.description|truncatewords:30 }}</p>
+                <div class="post-meta">
+                    <span>Posted by: {{ post.author }}</span>
+                    <span>Date: {{ post.created_at|date:"F d, Y" }}</span>
+                </div>
+                <a href="{% url 'posts:post_detail' post.pk %}" class="view-details">View Details</a>
+            </div>
+        {% endfor %}
+
+        {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+            {% endif %}
+
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.has_next }}">&raquo; Next</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    {% else %}
+        <p>No job listings available.</p>
+    {% endif %}
+</div>
+{% endblock %}

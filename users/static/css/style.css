@@ -1,0 +1,94 @@
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --radius: 10px;
+  --shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  --font: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- NAVBAR ---------- */
+/* Make navbar fixed and full width; remove rounded corners so it spans the page */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  border-radius: 0;
+  padding: 0.8rem 1rem;
+}
+
+/* keep a light background and subtle shadow */
+.navbar.navbar-light { background-color: #ffffff; box-shadow: var(--shadow); }
+
+/* navbar brand */
+.navbar .navbar-brand { color: var(--primary); font-weight: 700; font-size: 1.25rem; }
+
+/* nav links */
+.navbar .nav-link { color: var(--text); font-weight: 500; }
+.navbar .nav-link:hover { color: var(--primary); }
+
+/* signup button style (keeps btn look inside navbar) */
+.navbar .btn { border-radius: 8px; padding: 0.45rem 0.9rem; }
+
+/* ---------- MAIN / CONTENT ---------- */
+/* Create a top offset so fixed navbar doesn't overlap content.
+   Adjust this value to match the actual navbar height (approx 64-72px) */
+.main-content {
+  padding-top: 80px;   /* space for fixed navbar */
+  padding-left: 1rem;
+  padding-right: 1rem;
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card container that scales to content and is centered */
+.card-container {
+  display: inline-block;
+  padding: 3rem;
+  background-color: #e9e9e9;   /* slightly lighter grey */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-container:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(15,23,42,0.12);
+}
+
+/* Headings / paragraphs spacing */
+.card-container h1, .card-container h2, .card-container h3 { margin-bottom: 1rem; }
+.card-container p { margin-bottom: 1rem; color: var(--muted); }
+
+/* Footer */
+footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .main-content { padding-top: 72px; padding-left: 0.75rem; padding-right: 0.75rem; }
+  .card-container { padding: 2rem; max-width: 95%; }
+  .navbar { padding: 0.5rem 1rem; }
+}

@@ -1,0 +1,36 @@
+{% extends "users/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <article class="post-detail">
+    <h1>{{ post.title }}</h1>
+    
+    <div class="job-info">
+        <p class="company"><strong>Company:</strong> {{ post.company }}</p>
+        <p class="location"><strong>Location:</strong> {{ post.location }}</p>
+        <p class="posted-by">Posted by {{ post.author }} on {{ post.created_at|date:"F d, Y" }}</p>
+    </div>
+
+    {% if post.image %}
+    <div class="post-image">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width:500px; height:auto;">
+    </div>
+    {% endif %}
+
+    <div class="job-description">
+        <h2>Job Description</h2>
+        <div class="description">
+            {{ post.description|linebreaks }}
+        </div>
+        
+        <h2>Additional Information</h2>
+        <div class="content">
+            {{ post.content|linebreaks }}
+        </div>
+    </div>
+
+    <a href="{% url 'posts:landing' %}" class="btn-back">← Back to Job Listings</a>
+</article>
+</div>
+{% endblock %}

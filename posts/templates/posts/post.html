@@ -1,0 +1,53 @@
+{% extends "users/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1>Available Jobs</h1>
+
+{% if posts %}
+    <div class="posts-list">
+        {% for post in posts %}
+            <article class="post">
+                <h2><a href="{% url 'posts:post_detail' post.pk %}">{{ post.title }}</a></h2>
+                
+                <div class="job-meta">
+                    <p class="company">{{ post.company }}</p>
+                    <p class="location">{{ post.location }}</p>
+                    <p class="posted">Posted by {{ post.author }} on {{ post.created_at|date:"F d, Y" }}</p>
+                </div>
+
+                {% if post.image %}
+                    <div class="post-image">
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width:300px; height:auto;">
+                    </div>
+                {% endif %}
+
+                <p class="description">{{ post.description|truncatechars:200 }}</p>
+
+                <a href="{% url 'posts:post_detail' post.pk %}" class="view-job">View Job Details →</a>
+            </article>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+            {% endif %}
+            
+            <span class="current">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+            
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+
+{% else %}
+    <p>No job listings available at the moment.</p>
+{% endif %}
+</div>
+{% endblock %}
